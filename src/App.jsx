@@ -4,18 +4,18 @@ import { ThemeProvider, CssBaseline } from '@mui/material';
 import theme from './theme/theme';
 
 // Placeholder Layout
-import Header from './components/Header';
-import Footer from './components/Footer';
+import Header from './Components/Header';
+import Footer from './Components/Footer';
 
 // Pages
-import Home from './pages/Home';
-import Athletes from './pages/Athletes';
-import Games from './pages/Games';
-import News from './pages/News';
-import Login from './pages/Login';
-import Signup from './pages/Signup';
-import AdminDashboard from './pages/AdminDashboard';
-import ProtectedRoute from './components/ProtectedRoute';
+import Home from './Pages/Home';
+import Athletes from './Pages/Athletes';
+import Games from './Pages/Games';
+import News from './Pages/News';
+import Login from './Pages/Login';
+import Signup from './Pages/Signup';
+import AdminDashboard from './Pages/AdminDashboard';
+import ProtectedRoute from './Components/ProtectedRoute';
 
 function App() {
     return (
