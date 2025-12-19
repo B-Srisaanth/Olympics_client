@@ -14,6 +14,8 @@ import Games from './pages/Games';
 import News from './pages/News';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
+import AdminDashboard from './pages/AdminDashboard';
+import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
     return (
@@ -30,6 +32,11 @@ function App() {
                         <Route path="/news" element={<News />} />
                         <Route path="/login" element={<Login />} />
                         <Route path="/signup" element={<Signup />} />
+
+                        {/* Admin Routes */}
+                        <Route element={<ProtectedRoute adminOnly />}>
+                            <Route path="/admin" element={<AdminDashboard />} />
+                        </Route>
                     </Routes>
                 </main>
                 <Footer />

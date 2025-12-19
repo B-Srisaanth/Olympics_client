@@ -47,6 +47,10 @@ const Home = () => {
                 >
                     Global Sports Management Platform
                 </Typography>
+                <Typography variant="h6" sx={{ color: '#C71585', mb: 4 }}>
+                    Celebrating excellence, friendship, and respect.
+                    Manage events, track athletes, and stay updated with the latest Olympic news.
+                </Typography>
 
                 <Stack
                     direction={{ xs: 'column', sm: 'row' }}

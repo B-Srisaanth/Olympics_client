@@ -1,13 +1,20 @@
 import React from 'react';
 import { AppBar, Toolbar, Typography, Button, Container, Box } from '@mui/material';
-import { NavLink } from 'react-router-dom';
-import logo from '../assets/logo.png'; // Using logo.png as requested
+import { NavLink, useNavigate } from 'react-router-dom';
+import logo from '../assets/logo.png';
+import { useAuth } from '../context/AuthContext';
 
 const Header = () => {
+    const { user, logout } = useAuth();
+    const navigate = useNavigate();
 
+    const handleLogout = () => {
+        logout();
+        navigate('/login');
+    };
 
     return (
-        <AppBar position="fixed" sx={{ backgroundColor: '#00008B' }}> {/* Dark Blue */}
+        <AppBar position="fixed" sx={{ backgroundColor: '#00008B' }}>
             <Container maxWidth="xl">
                 <Toolbar disableGutters>
                     {/* Logo */}
@@ -15,8 +22,8 @@ const Header = () => {
                         component="img"
                         sx={{
                             height: 'auto',
-                            maxHeight: 60, // Adjusted to fit within toolbar
-                            maxWidth: 150, // Prevent it from being too wide
+                            maxHeight: 60,
+                            maxWidth: 150,
                             mr: 2,
                             display: { xs: 'none', md: 'flex' },
                             objectFit: 'contain'
@@ -62,18 +69,12 @@ const Header = () => {
                                 </Button>
                             );
                         })}
-                    </Box>
-
-                    {/* Right Links (Login/Signup) */}
-                    <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
-                        {['Login', 'Signup'].map((title) => (
+                        {user && user.role === 'admin' && (
                             <Button
-                                key={title}
                                 component={NavLink}
-                                to={`/${title.toLowerCase()}`}
+                                to="/admin"
                                 sx={{
                                     my: 2,
-                                    ml: 1,
                                     color: 'white',
                                     display: 'block',
                                     transition: 'transform 0.2s',
@@ -88,9 +89,58 @@ const Header = () => {
                                     },
                                 }}
                             >
-                                {title}
+                                Dashboard
                             </Button>
-                        ))}
+                        )}
+                    </Box>
+
+                    {/* Right Links (Login/Signup or Logout) */}
+                    <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
+                        {user ? (
+                            <Button
+                                onClick={handleLogout}
+                                sx={{
+                                    my: 2,
+                                    ml: 1,
+                                    color: 'white',
+                                    display: 'block',
+                                    transition: 'transform 0.2s',
+                                    '&:hover': {
+                                        color: 'secondary.main',
+                                        backgroundColor: 'rgba(255, 215, 0, 0.1)',
+                                        transform: 'scale(1.05)',
+                                    },
+                                }}
+                            >
+                                Logout
+                            </Button>
+                        ) : (
+                            ['Login', 'Signup'].map((title) => (
+                                <Button
+                                    key={title}
+                                    component={NavLink}
+                                    to={`/${title.toLowerCase()}`}
+                                    sx={{
+                                        my: 2,
+                                        ml: 1,
+                                        color: 'white',
+                                        display: 'block',
+                                        transition: 'transform 0.2s',
+                                        '&.active': {
+                                            color: 'secondary.main',
+                                            fontWeight: 'bold',
+                                        },
+                                        '&:hover': {
+                                            color: 'secondary.main',
+                                            backgroundColor: 'rgba(255, 215, 0, 0.1)',
+                                            transform: 'scale(1.05)',
+                                        },
+                                    }}
+                                >
+                                    {title}
+                                </Button>
+                            ))
+                        )}
                     </Box>
                 </Toolbar>
             </Container>
